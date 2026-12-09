@@ -40,10 +40,10 @@ class Monitor(object):
                             counts[tube] = count
                     except Exception:
                         pass
-                # Scale VMs proportionally to remaining work across the 7 regional MIGs
+                # Scale VMs proportionally to remaining work (each MIG's maxNumReplicas caps its ceiling)
                 remaining = counts['crawl'] + counts['retry'] + counts['complete']
                 if remaining > 0:
-                    counts['vm'] = min(2000, math.ceil(remaining / 70.0))
+                    counts['vm'] = math.ceil(remaining / 70.0)
             except Exception:
                 logging.exception("Error collecting metrics")
             try:
