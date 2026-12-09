@@ -68,7 +68,7 @@ class Healthcheck(object):
                 job = beanstalk.reserve(0)
                 message = json.loads(job.body.decode())
                 if 'n' in message and 't' in message:
-                    name = message['n']
+                    name = message['n'].split('.')[0]
                     last_alive = now
                     count += 1
                     if name in self.instances:
