@@ -534,7 +534,7 @@ class Crawl(object):
         from google.cloud import bigquery
         ok = True
 
-        tables = ['pages', 'requests', 'parsed_css', 'script_chunks']
+        tables = ['pages', 'requests', 'parsed_css']
         query = ''
         for table in tables:
             query += "TRUNCATE TABLE `httparchive.crawl_staging.{0}`;\n".format(table)
